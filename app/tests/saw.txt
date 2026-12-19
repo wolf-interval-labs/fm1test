@@ -1,0 +1,58 @@
+# A script for the simulator: it presses keys, records the sound and takes screenshots. Run it with: make test
+# Keys count from 0 = F3, so key 7 is middle C (note 60). Times are in milliseconds.
+wait 600
+shot idle.png
+expect note -1
+
+# one note: held, then released
+wav saw.wav
+key 7 down
+wait 500
+expect note 60
+shot playing.png
+key 7 up
+wait 200
+expect note -1
+wavstop
+expect peak_db_min -30
+expect peak_db_max -6
+
+# the newest key wins
+key 7 down
+wait 50
+key 11 down
+wait 50
+expect note 64
+key 11 up
+key 7 up
+wait 200
+
+# a scale up the white keys
+wav scale.wav
+key 7 down
+wait 250
+key 7 up
+key 9 down
+wait 250
+key 9 up
+key 11 down
+wait 250
+key 11 up
+key 12 down
+wait 250
+key 12 up
+key 14 down
+wait 250
+key 14 up
+key 16 down
+wait 250
+key 16 up
+key 18 down
+wait 250
+key 18 up
+key 19 down
+wait 500
+key 19 up
+wait 200
+wavstop
+expect note -1

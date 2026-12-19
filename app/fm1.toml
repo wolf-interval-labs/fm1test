@@ -1,0 +1,7 @@
+# Build settings, read by base/tools/build.py (its first lines list every option)
+name = "SAW"                   # names the build's files
+id_prefix = "FM-1_0"           # fm1-base's placeholder: pick your own before you share a build
+usb_manufacturer = "fm1test"
+usb_product = "SAW FM-1"
+words = "words.tsv"
+licence = "MPL-2.0"

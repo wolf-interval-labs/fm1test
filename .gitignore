@@ -1,0 +1,6 @@
+app/build/
+out/
+__pycache__/
+# written by every build; only needed once you publish a firmware
+firmware.json
+app/web/
